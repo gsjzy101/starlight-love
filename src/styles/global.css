@@ -1,0 +1,2116 @@
+/* ==========================================================================
+   暗夜紫色手绘星夜绘本 · Global Design System (60fps Zero-Blur Edition)
+   ========================================================================== */
+
+:root {
+  /* Core Midnight-Violet Watercolor Palette */
+  --bg-deep: #0e0820;
+  --bg-mid: #1c113d;
+  --bg-nebula: #321d64;
+
+  /* Translucent Gouache / Starlit Vellum Surfaces (Zero expensive blur filters) */
+  --card-bg: linear-gradient(
+    158deg,
+    rgba(35, 22, 68, 0.80) 0%,
+    rgba(22, 13, 46, 0.86) 58%,
+    rgba(31, 18, 60, 0.82) 100%
+  );
+  --card-bg-strong: rgba(21, 12, 46, 0.92);
+  --vellum-gold: linear-gradient(
+    155deg,
+    rgba(46, 30, 82, 0.82) 0%,
+    rgba(26, 16, 54, 0.88) 100%
+  );
+  --vellum-rose: linear-gradient(
+    155deg,
+    rgba(56, 26, 78, 0.82) 0%,
+    rgba(28, 15, 52, 0.88) 100%
+  );
+  --card-border: rgba(255, 229, 136, 0.24);
+  --card-border-pink: rgba(255, 143, 190, 0.34);
+
+  /* Starlight Accents */
+  --star-yellow: #ffe588;
+  --star-gold: #ffd166;
+  --heart-pink: #ff8fbe;
+  --heart-soft: #ffc2dc;
+  --lavender: #d1b7ff;
+  --lavender-dim: #a690d4;
+
+  /* Warm Picture-Book Ink */
+  --ink-cream: #fff9f2;
+  --ink-soft: #e3d6f7;
+  --ink-muted: #b09ed2;
+
+  /* Washi Tape Tints */
+  --tape-gold: linear-gradient(125deg, rgba(255, 229, 136, 0.34), rgba(255, 198, 130, 0.22));
+  --tape-pink: linear-gradient(125deg, rgba(255, 156, 198, 0.36), rgba(216, 156, 255, 0.24));
+  --tape-lilac: linear-gradient(125deg, rgba(196, 168, 255, 0.34), rgba(255, 188, 218, 0.22));
+
+  /* Soft Storybook Shadows */
+  --shadow-glow: 0 14px 36px rgba(7, 3, 20, 0.50), 0 0 28px rgba(138, 92, 232, 0.12);
+  --shadow-soft: 0 10px 26px rgba(6, 3, 18, 0.44);
+
+  /* Organic Hand-Drawn Radii */
+  --hand-radius: 26px 18px 28px 20px / 20px 26px 18px 24px;
+  --hand-radius-sm: 18px 13px 19px 14px / 14px 18px 13px 17px;
+
+  /* Typography */
+  --font-main: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-hand: "LXGW WenKai", "ZCOOL KuaiLe", "YouYuan", "STYuanti-SC-Regular", "KaiTi", "PingFang SC", cursive, serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--bg-deep);
+  color: var(--ink-cream);
+  font-family: var(--font-main);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 18% 10%, rgba(126, 74, 224, 0.34), transparent 52%),
+    radial-gradient(ellipse at 86% 22%, rgba(255, 143, 190, 0.16), transparent 46%),
+    radial-gradient(ellipse at 50% 92%, rgba(84, 42, 160, 0.42), transparent 58%),
+    linear-gradient(180deg, #0e0820 0%, #190f38 48%, #261652 100%);
+  overflow-x: hidden;
+  overflow-x: clip;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Watercolor Night Sky Illustration Background & GPU Star Layer
+   ========================================================================== */
+.custom-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  opacity: 0.56;
+  transform: translateZ(0);
+  transition: opacity 0.55s ease;
+}
+
+.custom-bg-layer.peek-mode {
+  opacity: 1;
+}
+
+.custom-bg-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(18, 10, 42, 0.46) 0%, rgba(13, 8, 30, 0.68) 78%),
+    linear-gradient(
+      180deg,
+      rgba(13, 8, 32, 0.62) 0%,
+      rgba(22, 13, 50, 0.34) 38%,
+      rgba(18, 10, 42, 0.56) 75%,
+      rgba(12, 7, 28, 0.78) 100%
+    );
+  transform: translateZ(0);
+  transition: opacity 0.55s ease;
+}
+
+.custom-bg-scrim.peek-mode {
+  opacity: 0;
+}
+
+.star-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
+  contain: strict;
+}
+
+/* ==========================================================================
+   App Shell & Lightweight Translucent Starlit Chrome
+   ========================================================================== */
+.app-shell {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-x: clip;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(108px + env(safe-area-inset-bottom));
+}
+
+.app-shell.peek-hidden .main-content,
+.app-shell.peek-hidden .bottom-nav,
+.app-shell.peek-hidden .desktop-nav-links {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Top Sticky Celestial Bar */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+  background: linear-gradient(
+    180deg,
+    #150c32 0%,
+    #190f3b 100%
+  );
+  border-bottom: 1px solid rgba(255, 229, 136, 0.22);
+  box-shadow: 0 6px 24px rgba(6, 2, 18, 0.65);
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-hand);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--star-yellow);
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(255, 229, 136, 0.28);
+}
+
+.brand-heart {
+  color: var(--heart-pink);
+  display: inline-block;
+  animation: heartbeat 2.4s ease-in-out infinite;
+}
+
+.desktop-nav-links {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.icon-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 229, 136, 0.28);
+  background: linear-gradient(145deg, rgba(42, 24, 84, 0.84), rgba(25, 14, 54, 0.88));
+  color: var(--ink-cream);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.icon-pill-btn:hover {
+  border-color: var(--star-yellow);
+  transform: translateY(-1px);
+}
+
+.icon-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-pill-btn.active {
+  background: linear-gradient(135deg, rgba(255, 143, 190, 0.34), rgba(162, 108, 255, 0.36));
+  border-color: var(--heart-pink);
+  color: var(--star-yellow);
+  box-shadow: 0 0 14px rgba(255, 143, 190, 0.24);
+}
+
+.music-playing-icon {
+  animation: musicBob 1.8s ease-in-out infinite;
+}
+
+.music-label {
+  display: none;
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+/* Main Editorial Canvas */
+.main-content {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 14px 14px 28px;
+  flex: 1;
+  transition: opacity 0.35s ease;
+}
+
+/* ==========================================================================
+   Shared Translucent Storybook Vellum Sheet (Upgraded .sketch-card)
+   ========================================================================== */
+.sketch-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--hand-radius);
+  box-shadow: var(--shadow-glow), inset 0 1px 0 rgba(255, 244, 214, 0.14);
+  padding: 20px 18px;
+  margin-bottom: 18px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.sketch-card::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 21px 14px 22px 16px / 16px 21px 14px 19px;
+  border: 1px solid rgba(255, 229, 136, 0.08);
+  pointer-events: none;
+}
+
+.sketch-card.pink-accent {
+  background: var(--vellum-rose);
+  border-color: var(--card-border-pink);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: var(--font-hand);
+  font-size: 20px;
+  color: var(--star-yellow);
+  letter-spacing: 0.6px;
+}
+
+.section-sub {
+  margin: -6px 0 14px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Washi Tape Decorations (Pure CSS, Zero Extra Requests)
+   ========================================================================== */
+.washi-tape {
+  position: absolute;
+  display: block;
+  height: 22px;
+  pointer-events: none;
+  z-index: 4;
+  border-top: 1px solid rgba(255, 250, 232, 0.22);
+  border-bottom: 1px solid rgba(255, 250, 232, 0.14);
+  box-shadow: 0 3px 10px rgba(8, 3, 20, 0.24);
+  border-radius: 2px;
+}
+
+.washi-left {
+  top: -9px;
+  left: 22px;
+  width: 78px;
+  background: var(--tape-lilac);
+  transform: rotate(-8deg);
+}
+
+.washi-right {
+  top: -8px;
+  right: 22px;
+  width: 74px;
+  background: var(--tape-pink);
+  transform: rotate(7deg);
+}
+
+.washi-top-center {
+  top: -11px;
+  left: 50%;
+  width: 84px;
+  background: var(--tape-gold);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.washi-corner-gold {
+  top: -10px;
+  left: 24px;
+  width: 72px;
+  background: var(--tape-gold);
+  transform: rotate(-5deg);
+}
+
+.washi-corner-pink {
+  top: -10px;
+  right: 24px;
+  width: 72px;
+  background: var(--tape-pink);
+  transform: rotate(5deg);
+}
+
+.washi-lock-top {
+  top: -10px;
+  left: 50%;
+  width: 92px;
+  background: var(--tape-lilac);
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+/* ==========================================================================
+   HOME STORYBOOK EDITORIAL LAYOUT (Breaking Uniform Rectangle Grid)
+   ========================================================================== */
+.sb-home-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 1. Open-air Floating Starry Greeting */
+.sb-whisper-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px 2px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 12px rgba(8, 4, 22, 0.85);
+}
+
+.sb-whisper-icon {
+  color: var(--star-yellow);
+  flex-shrink: 0;
+}
+
+.sb-whisper-text {
+  line-height: 1.55;
+}
+
+/* 2. Open Constellation Hero Band (No Hard Box Walls) */
+.sb-hero-spread {
+  position: relative;
+  padding: 14px 10px 8px;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(64, 34, 126, 0.44) 0%,
+    rgba(30, 16, 66, 0.24) 55%,
+    transparent 82%
+  );
+  border-radius: 36px;
+}
+
+.couple-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 4px 0 12px;
+}
+
+.avatar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.avatar-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  padding: 3px;
+  border: none;
+  display: block;
+  background: linear-gradient(135deg, var(--star-yellow), var(--lavender), var(--heart-pink));
+  box-shadow: 0 0 24px rgba(255, 229, 136, 0.28), 0 8px 20px rgba(8, 3, 20, 0.52);
+  cursor: pointer;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.22s ease;
+}
+
+.avatar-ring.pink {
+  background: linear-gradient(135deg, var(--heart-pink), var(--star-yellow), var(--lavender));
+  box-shadow: 0 0 24px rgba(255, 143, 190, 0.34), 0 8px 20px rgba(8, 3, 20, 0.52);
+}
+
+.avatar-ring:hover {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: block;
+  background-color: #24144b;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.avatar-name {
+  font-family: var(--font-hand);
+  font-size: 16.5px;
+  color: var(--ink-cream);
+  text-shadow: 0 2px 10px rgba(8, 3, 20, 0.72);
+}
+
+.avatar-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.couple-link-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.couple-link-line {
+  width: 68px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--heart-pink) 0 6px,
+    transparent 6px 11px
+  );
+}
+
+.sb-days-badge {
+  font-family: var(--font-hand);
+  font-size: 12px;
+  color: var(--star-yellow);
+  letter-spacing: 0.5px;
+}
+
+/* Open-air Starlight Timer Ribbons */
+.sb-timer-spread {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-top: 1px solid rgba(255, 229, 136, 0.18);
+  border-bottom: 1px solid rgba(255, 143, 190, 0.18);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(24, 14, 52, 0.62) 18%,
+    rgba(24, 14, 52, 0.62) 82%,
+    transparent 100%
+  );
+}
+
+.sb-timer-track {
+  text-align: center;
+  width: 100%;
+}
+
+.sb-timer-label {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.sb-timer-track.gold .sb-timer-label {
+  color: var(--star-yellow);
+}
+
+.sb-timer-track.pink .sb-timer-label {
+  color: var(--heart-soft);
+}
+
+.sb-timer-readout {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sb-time-pair {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.sb-time-val {
+  font-family: var(--font-hand);
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--star-yellow);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  text-shadow: 0 0 16px rgba(255, 229, 136, 0.28);
+}
+
+.sb-time-val.pink {
+  color: var(--heart-pink);
+  text-shadow: 0 0 16px rgba(255, 143, 190, 0.30);
+}
+
+.sb-time-pair small {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.sb-time-sep {
+  color: rgba(255, 229, 136, 0.36);
+  font-size: 16px;
+}
+
+.sb-timer-divider {
+  color: rgba(255, 229, 136, 0.42);
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   3. CoupleCallStage: Starry Polaroid Art Frame & Bunny 小美 Hotspot
+   ========================================================================== */
+.call-stage-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.call-stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.call-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  letter-spacing: 0.3px;
+}
+
+.call-meta-pill.gold {
+  background: rgba(34, 21, 68, 0.78);
+  border: 1px solid rgba(255, 229, 136, 0.34);
+  color: var(--star-yellow);
+}
+
+.call-meta-pill.pink {
+  background: rgba(46, 20, 68, 0.78);
+  border: 1px solid rgba(255, 143, 190, 0.38);
+  color: var(--heart-soft);
+}
+
+.call-polaroid {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  padding: 10px 10px 14px;
+  background: linear-gradient(
+    165deg,
+    rgba(246, 238, 255, 0.14) 0%,
+    rgba(42, 26, 82, 0.88) 18%,
+    rgba(26, 15, 56, 0.94) 100%
+  );
+  border: 1.5px solid rgba(255, 234, 174, 0.30);
+  border-radius: 18px 22px 16px 20px / 20px 16px 22px 18px;
+  box-shadow:
+    0 20px 46px rgba(6, 2, 18, 0.62),
+    0 0 36px rgba(154, 102, 245, 0.16),
+    inset 0 1px 0 rgba(255, 248, 232, 0.24);
+  transition: transform 0.32s ease;
+}
+
+.call-artwork-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #1a103a;
+  box-shadow: inset 0 0 0 1px rgba(255, 229, 136, 0.2);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.call-artwork-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: block;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.55s ease;
+}
+
+.call-artwork-wrap:hover .call-artwork-img {
+  transform: scale(1.018);
+}
+
+.call-artwork-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 32px rgba(14, 8, 34, 0.45);
+}
+
+/* Lightweight Pure-CSS GPU Starlight Overlays */
+.call-sparkle {
+  position: absolute;
+  pointer-events: none;
+  color: var(--star-yellow);
+  font-size: 14px;
+  text-shadow: 0 0 10px rgba(255, 229, 136, 0.9);
+  will-change: transform, opacity;
+}
+
+.call-sparkle.sp-1 {
+  top: 11%;
+  left: 16%;
+  animation: twinkleStar 2.3s ease-in-out infinite;
+}
+
+.call-sparkle.sp-2 {
+  top: 9%;
+  left: 44%;
+  font-size: 11px;
+  animation: twinkleStar 2.9s ease-in-out infinite 0.5s;
+}
+
+.call-sparkle.sp-3 {
+  top: 14%;
+  right: 22%;
+  animation: twinkleStar 2.1s ease-in-out infinite 1s;
+}
+
+.call-sparkle.sp-4 {
+  top: 29%;
+  left: 35%;
+  font-size: 11px;
+  animation: twinkleStar 2.6s ease-in-out infinite 0.7s;
+}
+
+.call-heart-pulse {
+  position: absolute;
+  top: 44%;
+  left: 49%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  pointer-events: none;
+  opacity: 0.72;
+  will-change: transform, opacity;
+  animation: softHeartGlow 2.8s ease-in-out infinite;
+}
+
+/* Transparent Interactive Hotspot over Bunny 小美 (bottom-right of couple-call.webp) */
+.bunny-hotspot {
+  position: absolute;
+  left: 74%;
+  top: 32%;
+  width: 25%;
+  height: 64%;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 42% 42% 28% 36%;
+  outline: none;
+}
+
+.bunny-aura {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 194, 220, 0.0);
+  background: radial-gradient(circle, rgba(255, 168, 212, 0.16) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+  pointer-events: none;
+}
+
+.bunny-hotspot:hover .bunny-aura,
+.bunny-hotspot:focus-visible .bunny-aura {
+  opacity: 1;
+  border-color: rgba(255, 194, 220, 0.65);
+}
+
+.bunny-hint-tag {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(22, 12, 46, 0.86);
+  border: 1px solid rgba(255, 186, 218, 0.58);
+  color: var(--ink-cream);
+  font-size: 11px;
+  font-family: var(--font-hand);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(7, 3, 18, 0.55);
+  animation: bunnyTagFloat 2.8s ease-in-out infinite;
+}
+
+.call-polaroid-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  padding: 12px 8px 2px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.call-loc.he {
+  color: var(--star-yellow);
+  text-shadow: 0 1px 6px rgba(10, 4, 24, 0.65);
+}
+
+.call-loc.she {
+  color: var(--heart-soft);
+  text-shadow: 0 1px 6px rgba(10, 4, 24, 0.65);
+}
+
+.call-tap-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  order: 3;
+  flex-basis: 100%;
+  margin-top: 2px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #fff3c4;
+  background: rgba(255, 229, 136, 0.14);
+  border: 1px solid rgba(255, 229, 136, 0.42);
+  box-shadow: 0 2px 10px rgba(8, 3, 22, 0.45);
+  text-shadow: 0 1px 4px rgba(10, 4, 24, 0.72);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Handwritten Quote Note below Polaroid */
+.call-quote-ribbon {
+  max-width: 720px;
+  width: 100%;
+  padding: 10px 18px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ink-cream);
+  line-height: 1.65;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(30, 17, 62, 0.72) 16%,
+    rgba(30, 17, 62, 0.72) 84%,
+    transparent 100%
+  );
+  border-top: 1px solid rgba(255, 186, 218, 0.22);
+  border-bottom: 1px solid rgba(255, 229, 136, 0.18);
+  animation: fadeQuoteIn 0.28s ease;
+}
+
+.call-quote-mark {
+  color: var(--heart-pink);
+  font-family: var(--font-hand);
+  font-size: 18px;
+  margin: 0 3px;
+}
+
+/* ==========================================================================
+   Fine Hand-Drawn Celestial Divider
+   ========================================================================== */
+.sb-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 4px 0;
+  opacity: 0.78;
+}
+
+.sb-divider-line {
+  flex: 1;
+  max-width: 180px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 229, 136, 0.48),
+    transparent
+  );
+}
+
+.sb-divider-glyph {
+  font-size: 13px;
+  color: var(--star-yellow);
+  letter-spacing: 4px;
+}
+
+/* ==========================================================================
+   4. Asymmetric Illustrated Storybook Spread ("何树？杨桐。" + Sloth Painting)
+   ========================================================================== */
+.sb-story-spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 18px 16px;
+  background: radial-gradient(
+    ellipse at 72% 48%,
+    rgba(92, 54, 168, 0.28) 0%,
+    rgba(22, 13, 48, 0.62) 66%,
+    rgba(18, 10, 42, 0.40) 100%
+  );
+  border-top: 1px solid rgba(255, 229, 136, 0.20);
+  border-bottom: 1px solid rgba(255, 143, 190, 0.18);
+  border-radius: 34px 16px 36px 18px / 18px 34px 16px 32px;
+}
+
+.sb-story-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sb-chapter-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--star-yellow);
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.sb-hand-heading {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 25px;
+  color: var(--ink-cream);
+  letter-spacing: 1px;
+  text-shadow: 0 2px 14px rgba(255, 229, 136, 0.2);
+}
+
+.sb-story-origin {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-cream);
+  line-height: 1.85;
+}
+
+.sb-story-origin em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--heart-soft);
+  padding: 0 2px;
+}
+
+.sb-poetic-qa {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.85;
+}
+
+.accent-gold {
+  color: var(--star-yellow);
+}
+
+.accent-pink {
+  color: var(--heart-pink);
+}
+
+/* Folded-corner starry memory note slip */
+.sb-memory-slip {
+  position: relative;
+  width: 100%;
+  padding: 12px 14px;
+  background: linear-gradient(150deg, rgba(255, 246, 232, 0.08), rgba(20, 12, 44, 0.72));
+  border-left: 2.5px solid var(--star-yellow);
+  border-radius: 4px 16px 16px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.sb-slip-line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sb-slip-line.rose {
+  color: var(--heart-soft);
+}
+
+.sb-slip-date {
+  font-family: var(--font-hand);
+  font-size: 12px;
+  color: var(--star-yellow);
+}
+
+.sb-reveal-btn {
+  margin-top: 2px;
+}
+
+/* Sloth-on-Tree Sticker Frame (/images/sloth-tree.webp) */
+.sb-sloth-stage {
+  display: flex;
+  justify-content: center;
+  padding: 10px 6px 4px;
+}
+
+.sloth-sticker-frame {
+  position: relative;
+  display: block;
+  width: 248px;
+  max-width: 100%;
+  padding: 10px 10px 14px;
+  background: linear-gradient(165deg, rgba(255, 248, 236, 0.14), rgba(34, 20, 72, 0.90));
+  border: 1.5px solid rgba(255, 229, 136, 0.34);
+  border-radius: 28px 20px 30px 22px / 22px 28px 20px 26px;
+  box-shadow: 0 18px 38px rgba(7, 3, 20, 0.56), 0 0 28px rgba(255, 229, 136, 0.12);
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  outline: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.sloth-art-mask {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px 16px 22px 16px;
+  overflow: hidden;
+  background: #1b113c;
+}
+
+.sloth-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: block;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.sloth-caption {
+  display: block;
+  margin-top: 9px;
+  font-family: var(--font-hand);
+  font-size: 13px;
+  color: var(--heart-soft);
+  letter-spacing: 0.4px;
+}
+
+.sloth-secret-tag {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff8fbe, #c576ff);
+  color: #fff;
+  font-family: var(--font-hand);
+  font-size: 12px;
+  box-shadow: 0 6px 18px rgba(255, 143, 190, 0.45);
+  animation: fadeQuoteIn 0.25s ease;
+}
+
+.sloth-breathe {
+  animation: slothBreathe 4.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   5. Dual Tilted Scrapbook Stationery Profiles (Asymmetric, Not Grid Boxes)
+   ========================================================================== */
+.sb-profile-spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  padding: 6px 2px;
+}
+
+.profile-note {
+  position: relative;
+  padding: 22px 20px 18px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 31px,
+      rgba(255, 229, 136, 0.06) 31px 32px
+    ),
+    var(--vellum-gold);
+  border: 1px solid rgba(255, 229, 136, 0.26);
+  border-radius: 8px 26px 22px 28px / 24px 10px 26px 18px;
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 246, 220, 0.14);
+  transition: transform 0.28s ease;
+}
+
+.profile-note.she {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 31px,
+      rgba(255, 143, 190, 0.07) 31px 32px
+    ),
+    var(--vellum-rose);
+  border-color: rgba(255, 143, 190, 0.32);
+  border-radius: 26px 8px 28px 22px / 10px 24px 18px 26px;
+}
+
+.profile-note-title {
+  margin: 0 0 12px;
+  font-family: var(--font-hand);
+  font-size: 19px;
+  letter-spacing: 0.6px;
+}
+
+.profile-note-title.gold {
+  color: var(--star-yellow);
+}
+
+.profile-note-title.pink {
+  color: var(--heart-soft);
+}
+
+.profile-note-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-note-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.profile-note-row dt {
+  flex-shrink: 0;
+  min-width: 58px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.profile-note-row dd {
+  margin: 0;
+  color: var(--ink-cream);
+}
+
+.profile-chips {
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   6. Wax-Sealed Keepsake Vow Letter
+   ========================================================================== */
+.sb-vow-letter {
+  position: relative;
+  text-align: center;
+  padding: 26px 20px 28px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 143, 190, 0.16), transparent 58%),
+    linear-gradient(175deg, rgba(44, 24, 78, 0.84) 0%, rgba(22, 12, 48, 0.90) 100%);
+  border-top: 2px solid rgba(255, 229, 136, 0.34);
+  border-bottom: 2px solid rgba(255, 143, 190, 0.34);
+  border-left: 1px solid rgba(255, 229, 136, 0.14);
+  border-right: 1px solid rgba(255, 143, 190, 0.14);
+  border-radius: 30px 30px 14px 14px / 14px 14px 30px 30px;
+  box-shadow: var(--shadow-glow);
+}
+
+.vow-ornament-top {
+  font-size: 12px;
+  color: rgba(255, 229, 136, 0.65);
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.vow-badge-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--star-yellow);
+  background: rgba(255, 229, 136, 0.12);
+  border: 1px solid rgba(255, 229, 136, 0.32);
+  margin-bottom: 12px;
+}
+
+.vow-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--ink-cream);
+  letter-spacing: 0.6px;
+}
+
+.vow-body {
+  margin: 0 auto 18px;
+  max-width: 600px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+.vow-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vow-seal-ribbon {
+  margin-top: 16px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 143, 190, 0.16), rgba(255, 229, 136, 0.14), rgba(255, 143, 190, 0.16));
+  border: 1px dashed rgba(255, 186, 218, 0.48);
+  font-size: 13px;
+  color: var(--star-yellow);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Bottom Mobile Navigation (Floating Starry Dock, Zero Blur)
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 6px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #1d1142 0%, #130a2c 100%);
+  border: 1.2px solid rgba(255, 229, 136, 0.30);
+  box-shadow: 0 12px 34px rgba(4, 1, 14, 0.86), inset 0 1px 0 rgba(255, 244, 214, 0.18);
+  transition: opacity 0.35s ease;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 50px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 22px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+
+.nav-item:active {
+  transform: scale(0.95);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(255, 143, 190, 0.28), rgba(145, 92, 242, 0.38));
+  color: var(--star-yellow);
+  box-shadow: inset 0 0 0 1px rgba(255, 194, 220, 0.36);
+}
+
+.desktop-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.desktop-nav-btn:hover {
+  color: var(--star-yellow);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.desktop-nav-btn.active {
+  color: var(--star-yellow);
+  background: linear-gradient(135deg, rgba(255, 143, 190, 0.22), rgba(154, 102, 245, 0.22));
+  border-color: rgba(255, 143, 190, 0.44);
+}
+
+/* ==========================================================================
+   Buttons & Inputs (iOS >= 16px anti-zoom)
+   ========================================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 224, 238, 0.34);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff85b8 0%, #bd70ff 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14.5px;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(255, 133, 184, 0.34);
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(255, 133, 184, 0.46);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 229, 136, 0.38);
+  background: rgba(34, 20, 72, 0.66);
+  color: var(--star-yellow);
+  font-size: 13.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 229, 136, 0.16);
+  border-color: var(--star-yellow);
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
+}
+
+.field-input,
+.field-textarea,
+.field-select {
+  width: 100%;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--ink-cream);
+  background: rgba(16, 9, 36, 0.82);
+  border: 1px solid rgba(209, 183, 255, 0.30);
+  border-radius: var(--hand-radius-sm);
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.field-select:focus {
+  border-color: var(--heart-pink);
+  box-shadow: 0 0 0 3px rgba(255, 143, 190, 0.18);
+}
+
+input[type='date'].field-input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+
+.field-textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+/* ==========================================================================
+   Lock Screen (Enchanted Starry Storybook Gate)
+   ========================================================================== */
+.lock-screen {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.lock-card {
+  position: relative;
+  width: 100%;
+  max-width: 404px;
+  text-align: center;
+  padding: 30px 22px 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 143, 190, 0.16), transparent 56%),
+    linear-gradient(168deg, rgba(34, 20, 72, 0.88) 0%, rgba(19, 11, 44, 0.94) 100%);
+  border: 1.5px solid rgba(255, 229, 136, 0.30);
+  border-radius: 30px 22px 32px 24px / 22px 30px 24px 28px;
+  box-shadow:
+    0 24px 58px rgba(6, 2, 18, 0.72),
+    0 0 42px rgba(154, 102, 245, 0.20),
+    inset 0 1px 0 rgba(255, 248, 228, 0.20);
+}
+
+.lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--star-yellow);
+  background: rgba(255, 229, 136, 0.12);
+  border: 1px solid rgba(255, 229, 136, 0.32);
+  margin-bottom: 12px;
+}
+
+.lock-title {
+  margin: 0 0 8px;
+  font-family: var(--font-hand);
+  font-size: 28px;
+  color: var(--ink-cream);
+  letter-spacing: 1px;
+}
+
+.lock-question {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--heart-soft);
+}
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.pin-dot {
+  width: 50px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--star-yellow);
+  border-radius: 18px 14px 18px 15px;
+  background: rgba(13, 7, 30, 0.72);
+  border: 1.5px solid rgba(209, 183, 255, 0.32);
+  transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.pin-dot.filled {
+  border-color: var(--heart-pink);
+  background: rgba(255, 143, 190, 0.18);
+  box-shadow: 0 0 16px rgba(255, 143, 190, 0.30);
+  transform: scale(1.04);
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pin-key {
+  min-height: 52px;
+  border-radius: 20px 16px 20px 17px;
+  border: 1px solid rgba(209, 183, 255, 0.24);
+  background: linear-gradient(155deg, rgba(44, 26, 90, 0.74), rgba(26, 15, 58, 0.84));
+  color: var(--ink-cream);
+  font-size: 20px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.pin-key:hover {
+  border-color: var(--star-yellow);
+  background: linear-gradient(155deg, rgba(64, 36, 126, 0.82), rgba(38, 22, 82, 0.88));
+}
+
+.pin-key:active {
+  transform: scale(0.94);
+  background: rgba(255, 143, 190, 0.26);
+}
+
+.pin-key.action {
+  font-size: 14px;
+  color: var(--star-yellow);
+}
+
+.pin-error {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--heart-soft);
+  min-height: 20px;
+}
+
+.lock-footnote {
+  margin: 18px 0 0;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   Shared Grids, Timers, Stats, Chips, Timeline, Chat, Modals, Toast
+   ========================================================================== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.timer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.timer-cell {
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: 16px;
+  background: rgba(16, 9, 36, 0.62);
+  border: 1px solid rgba(255, 229, 136, 0.18);
+}
+
+.timer-num {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--star-yellow);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.timer-unit {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.stat-tile {
+  position: relative;
+  padding: 14px 13px;
+  border-radius: var(--hand-radius-sm);
+  background: rgba(20, 11, 44, 0.76);
+  border: 1px solid rgba(255, 229, 136, 0.20);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-tile.clickable {
+  cursor: pointer;
+}
+
+.stat-tile.clickable:hover {
+  transform: translateY(-2px);
+  border-color: var(--heart-pink);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-value {
+  margin-top: 6px;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--star-yellow);
+  line-height: 1.25;
+}
+
+.stat-value.pink {
+  color: var(--heart-pink);
+}
+
+.stat-foot {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(209, 183, 255, 0.14);
+  border: 1px solid rgba(209, 183, 255, 0.26);
+  color: var(--ink-soft);
+}
+
+.chip.pink {
+  background: rgba(255, 143, 190, 0.16);
+  border-color: rgba(255, 143, 190, 0.34);
+  color: var(--heart-soft);
+}
+
+.chip.gold {
+  background: rgba(255, 229, 136, 0.14);
+  border-color: rgba(255, 229, 136, 0.34);
+  color: var(--star-yellow);
+}
+
+.chip-btn {
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.chip-btn:active {
+  transform: scale(0.96);
+}
+
+.chip-btn.active {
+  background: linear-gradient(135deg, rgba(255, 143, 190, 0.36), rgba(154, 102, 245, 0.42));
+  border-color: var(--heart-pink);
+  color: #fff;
+}
+
+/* Timeline Base */
+.timeline-list {
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--star-yellow) 0 7px,
+    rgba(255, 143, 190, 0.5) 7px 14px,
+    transparent 14px 18px
+  );
+}
+
+.timeline-node {
+  position: relative;
+  margin-bottom: 16px;
+  padding: 15px 15px 14px;
+  border-radius: var(--hand-radius-sm);
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 229, 136, 0.22);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -23px;
+  top: 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-mid);
+  border: 2px solid var(--star-yellow);
+  box-shadow: 0 0 12px rgba(255, 229, 136, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+}
+
+/* Chat Bubbles Base */
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.chat-row.he {
+  flex-direction: row-reverse;
+}
+
+.chat-row.sys {
+  justify-content: center;
+}
+
+.chat-avatar-mini {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 229, 136, 0.35);
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.chat-bubble {
+  max-width: min(100%, 520px);
+  width: fit-content;
+  padding: 10px 13px;
+  border-radius: 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.chat-row.she .chat-bubble {
+  background: rgba(46, 28, 94, 0.86);
+  border: 1px solid rgba(209, 183, 255, 0.30);
+  border-top-left-radius: 6px;
+}
+
+.chat-row.he .chat-bubble {
+  background: linear-gradient(135deg, rgba(255, 143, 190, 0.26), rgba(145, 86, 255, 0.38));
+  border: 1px solid rgba(255, 194, 220, 0.36);
+  border-top-right-radius: 6px;
+}
+
+.chat-meta {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-row.he .chat-meta {
+  justify-content: flex-end;
+}
+
+.chat-quote {
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding: 5px 8px;
+  margin-bottom: 6px;
+  border-left: 2px solid var(--star-yellow);
+  background: rgba(12, 6, 28, 0.44);
+  border-radius: 6px;
+}
+
+.call-bubble-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--star-yellow);
+  font-weight: 600;
+}
+
+mark.hl {
+  background: rgba(255, 229, 136, 0.35);
+  color: #fff;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+/* Modal (Zero Expensive Backdrop Filter, Touch Scroll Safe) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(8, 4, 22, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overscroll-behavior: contain;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  background: linear-gradient(165deg, #25154e 0%, #170d34 100%);
+  border: 1.5px solid rgba(255, 229, 136, 0.32);
+  border-radius: var(--hand-radius);
+  padding: 20px 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 244, 214, 0.16);
+}
+
+/* Toast Banner (floats cleanly below top bar on mobile & PC, never blocks dock or bunny badge) */
+.toast-banner {
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top));
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
+  max-width: calc(100vw - 28px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #271554 0%, #190d3a 100%);
+  border: 1.5px solid var(--heart-pink);
+  color: var(--star-yellow);
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.68);
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (min-width: 1080px) {
+  .toast-banner {
+    top: 72px;
+    bottom: auto;
+  }
+}
+
+/* ==========================================================================
+   Lightweight GPU-Only Keyframes (transform & opacity only)
+   ========================================================================== */
+@keyframes twinkleStar {
+  0%, 100% { opacity: 0.35; transform: scale(0.84) rotate(-6deg); }
+  50% { opacity: 1; transform: scale(1.16) rotate(8deg); }
+}
+
+@keyframes softHeartGlow {
+  0%, 100% { opacity: 0.52; transform: translate(-50%, -50%) scale(0.92); }
+  50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.12); }
+}
+
+@keyframes bunnyTagFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes slothBreathe {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.2deg); }
+  50% { transform: translate3d(0, -5px, 0) rotate(0.6deg); }
+}
+
+@keyframes musicBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-6deg); }
+}
+
+@keyframes screenPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@keyframes floatHeart {
+  0%, 100% { transform: translateY(3px) scale(0.94); opacity: 0.72; }
+  50% { transform: translateY(-5px) scale(1.06); opacity: 1; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.20); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.14); }
+}
+
+@keyframes slothSwing {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes refreshSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.refresh-spin {
+  animation: refreshSpin 0.85s linear infinite;
+  will-change: transform;
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes fadeQuoteIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.twinkle-1 { transform-box: fill-box; transform-origin: center; animation: twinkleStar 2.1s ease-in-out infinite; }
+.twinkle-2 { transform-box: fill-box; transform-origin: center; animation: twinkleStar 2.7s ease-in-out infinite 0.5s; }
+.twinkle-3 { transform-box: fill-box; transform-origin: center; animation: twinkleStar 1.9s ease-in-out infinite 1.1s; }
+.screen-glow { animation: screenPulse 2.6s ease-in-out infinite; }
+.float-heart { transform-box: fill-box; transform-origin: center; animation: floatHeart 3s ease-in-out infinite; }
+.sloth-swing { transform-box: fill-box; transform-origin: top center; animation: slothSwing 3.4s ease-in-out infinite; }
+
+/* ==========================================================================
+   Responsive Breakpoints: Tablet (>=768px) & Desktop (>=1080px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .music-label {
+    display: inline;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .sketch-card {
+    padding: 24px 24px;
+  }
+
+  .main-content {
+    padding: 22px 24px 40px;
+  }
+
+  .sb-timer-spread {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px 24px;
+  }
+
+  .sb-timer-track {
+    width: auto;
+    min-width: 260px;
+  }
+
+  .call-polaroid {
+    padding: 14px 14px 18px;
+  }
+
+  .call-tap-hint {
+    display: inline-flex;
+    order: 0;
+    flex-basis: auto;
+    margin-top: 0;
+    padding: 4px 13px;
+    font-size: 13px;
+  }
+
+  .sb-story-spread {
+    grid-template-columns: 1.25fr 0.95fr;
+    padding: 24px 26px;
+    gap: 28px;
+  }
+
+  .sb-profile-spread {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .profile-note.he {
+    transform: rotate(-0.7deg);
+  }
+
+  .profile-note.she {
+    transform: rotate(0.8deg);
+  }
+
+  .profile-note:hover {
+    transform: rotate(0deg) translateY(-2px);
+  }
+
+  .sb-vow-letter {
+    padding: 32px 34px;
+  }
+
+  .bottom-nav {
+    max-width: 520px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+  }
+}
+
+@media (min-width: 1080px) {
+  .desktop-nav-links {
+    display: flex;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  .app-shell {
+    padding-bottom: 44px;
+  }
+
+  .top-bar {
+    padding: 12px 32px;
+  }
+
+  .sb-home-flow {
+    gap: 26px;
+  }
+}
+
+/* Narrow phone micro-tuning (<= 410px, e.g. iPhone 390x844) */
+@media (max-width: 410px) {
+  .couple-banner {
+    gap: 12px;
+  }
+
+  .avatar-ring {
+    width: 64px;
+    height: 64px;
+  }
+
+  .couple-link-line {
+    width: 50px;
+  }
+
+  .sb-time-val {
+    font-size: 22px;
+  }
+
+  .bunny-hint-tag {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+
+  .vow-seal-ribbon {
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

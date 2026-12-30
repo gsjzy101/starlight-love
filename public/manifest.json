@@ -1,0 +1,17 @@
+{
+  "name": "何树 & 杨桐 · 暗夜星海连麦站",
+  "short_name": "何树 & 杨桐",
+  "description": "跨越山海的暗夜紫色星空与每一通深夜连麦记忆",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e091e",
+  "theme_color": "#1a0f36",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

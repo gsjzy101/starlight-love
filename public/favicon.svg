@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140b2d"/>
+      <stop offset="55%" stop-color="#291656"/>
+      <stop offset="100%" stop-color="#3b1d6e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#ff85b8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ff85b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="54" fill="url(#glow)"/>
+  <!-- Hand-drawn yellow stars -->
+  <path d="M30 28 L33 36 L41 39 L33 42 L30 50 L27 42 L19 39 L27 36 Z" fill="#ffe27a"/>
+  <path d="M98 24 L100 29 L105 31 L100 33 L98 38 L96 33 L91 31 L96 29 Z" fill="#ffd166"/>
+  <circle cx="96" cy="96" r="2.8" fill="#ffe27a"/>
+  <circle cx="28" cy="92" r="2.2" fill="#ffd166"/>
+  <!-- Hand-drawn pink heart -->
+  <path d="M64 95 C43 81 31 67 31 53 C31 41 40 34 50 34 C57 34 62 38 64 43 C66 38 71 34 78 34 C88 34 97 41 97 53 C97 67 85 81 64 95 Z"
+        fill="#ff7eb3" stroke="#ffd8ea" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Tiny inner sparkle -->
+  <path d="M52 49 Q47 52 46 58" fill="none" stroke="#fff4fa" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,111 @@
+{
+  "siteTitle": "男主 & 女主 · 暗夜星海连麦站",
+  "siteSubtitle": "把跨越山海的每一通深夜连麦，藏进紫色星空里。",
+  "lockQuestion": "男主 / 女主的生日？（4 位数字）",
+  "pins": {
+    "he": {
+      "code": "0101",
+      "label": "男主口令",
+      "welcome": "欢迎回来，今晚也要早点连麦哦 ✨",
+      "welcomeMeow": "欢迎回来，汪汪~ ✨"
+    },
+    "she": {
+      "code": "0202",
+      "label": "女主口令",
+      "welcome": "欢迎来到属于我们的紫色星空 ✨",
+      "welcomeMeow": "欢迎来到属于我们的紫色星空 喵~ ✨"
+    }
+  },
+  "apiAuthSalt": "change-me-to-your-own-random-secret-salt-2026",
+  "dates": {
+    "firstMet": "2026-01-01T00:00:00+08:00",
+    "firstMetLabel": "初次相遇",
+    "wechatAdded": "2026-01-02T20:00:00+08:00",
+    "coupleBound": "2026-02-14T22:00:00+08:00",
+    "coupleBoundLabel": "确认恋人"
+  },
+  "bgm": {
+    "title": "摇太阳",
+    "artist": "彭昱畅 / 李庚希",
+    "subtitle": "点击右上角音符即可播放或静音",
+    "src": "/audio/yao-tai-yang.mp3",
+    "defaultMuted": true
+  },
+  "couple": {
+    "he": {
+      "realName": "男主真实姓名（可选，留空则只显示故事名）",
+      "storyName": "何树",
+      "storyMeaning": "这里写男主名字背后的浪漫寓意",
+      "nicknames": ["何树", "昵称1", "昵称2"],
+      "birthday": "01-01",
+      "zodiac": "狮子座 ♌",
+      "hometown": "山东",
+      "city": "山东",
+      "roleTag": "挂在树上的小树懒",
+      "petSuffix": "汪"
+    },
+    "she": {
+      "realName": "女主真实姓名（可选，留空则只显示故事名）",
+      "storyName": "杨桐",
+      "storyMeaning": "这里写女主名字背后的浪漫寓意",
+      "nicknames": ["杨桐", "昵称1", "昵称2", "宝宝"],
+      "birthday": "02-02",
+      "zodiac": "狮子座 ♌",
+      "hometown": "江西",
+      "city": "江西",
+      "roleTag": "故事里的唯一女主",
+      "petSuffix": "喵",
+      "wxid": "wxid_replace_with_her_wechat_id"
+    },
+    "doll": {
+      "name": "小美",
+      "icon": "🐰",
+      "species": "兔子",
+      "desc": "她睡觉总抱着的小玩偶介绍"
+    },
+    "distanceKm": 1000,
+    "distanceDesc": "跨越千余公里，但接通语音的距离只有 0 厘米"
+  },
+  "sources": {
+    "defaultWechatZipDir": "C:\\Users\\你的用户名\\Desktop",
+    "wechatZipGlob": "*_wxid_*.zip",
+    "moectArchiveRoot": "C:\\Users\\你的用户名\\AppData\\Local\\Moect\\archives",
+    "zuiyouJson": ""
+  },
+  "initialTimeline": [
+    {
+      "id": "node_01",
+      "dateMode": "single",
+      "startDate": "2026-01-01",
+      "endDate": "2026-01-01",
+      "timeTag": "深夜",
+      "title": "我们的第一次相遇",
+      "tag": "初遇",
+      "icon": "📞",
+      "summary": "在这里写下你们初遇那天的故事，支持单日或跨天连续日期（dateMode 设为 range）。"
+    },
+    {
+      "id": "node_02",
+      "dateMode": "range",
+      "startDate": "2026-02-14",
+      "endDate": "2026-02-15",
+      "timeTag": "22:00 ~ 次日清晨",
+      "title": "正式在一起 & 通宵连麦",
+      "tag": "确认恋人",
+      "icon": "💖",
+      "summary": "这一天起，正式翻开属于彼此的第一章。"
+    }
+  ],
+  "initialLetters": [
+    {
+      "id": "letter_01",
+      "title": "写给你的第一封星夜长信",
+      "author": "何树",
+      "recipient": "杨桐",
+      "date": "2026-02-14 22:00:00",
+      "timeStr": "2026-02-14 22:00:00",
+      "stamp": "何树 ♥ 杨桐",
+      "content": "最可爱的你：\n\n这里写下你想对 TA 说的话，分段请用两个换行符（\\n\\n）。\n\n—— 永远爱你的我"
+    }
+  ]
+}
