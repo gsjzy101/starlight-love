@@ -323,3 +323,7 @@ python -u scripts/sync_love_data.py "C:\路径\最新导出.zip" --config "D:\my
 ## 📄 License
 
 本项目基于 [MIT License](https://opensource.org/licenses/MIT) 开源。欢迎 Star ⭐ 与 Fork 改造成属于你们自己的浪漫星空！
+
+---
+
+> 💡 **小贴士**：**如果觉得部署步骤麻烦或者不会弄，直接把这个仓库和本 README 全部交给 AI（如 Antigravity / Cursor / Claude Code / ChatGPT 等），让 AI 带着你一步步按它的指引完成配置和上线即可！** ✨
