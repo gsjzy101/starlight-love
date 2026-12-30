@@ -56,7 +56,7 @@
   - 使用 **PBKDF2-SHA256（120,000 次迭代）+ AES-256-GCM** 信封加密，男女双方各自输入自己的 4 位生日口令，均可解密同一份主数据仓，并**自动识别当前登录身份**（不同口令展示不同视角文案与默认署名）。
   - 所有聊天记录、图片、语音均以 `.enc` 密文形式托管，浏览器本地按需解密，无口令无法还原任何内容。
 - **📊 微信聊天 & 通话记录全自动深度解析**
-  - 支持读取 **Moect** 导出的微信聊天记录 `.zip` 及本机 Moect SQLite 解密数据库，自动解压 `<voipmsg>` XML，精准还原**累计连麦时长、通宵连麦次数、单次最长通话、单日最久/最多次数、24 小时陪伴曲线**。
+  - 支持读取 **[Moect](https://github.com/mofan6/Moect)** 导出的微信聊天记录 `.zip` 及本机 Moect SQLite 解密数据库，自动解压 `<voipmsg>` XML，精准还原**累计连麦时长、通宵连麦次数、单次最长通话、单日最久/最多次数、24 小时陪伴曲线**。
   - 内置语义过滤规则（[scripts/sentiment_rules.json](scripts/sentiment_rules.json)），精准统计说给彼此听的**「爱你 / 想你 / 喜欢你 / 宝宝」**次数，自动过滤“我爱火鸡面”“我想睡觉”“可爱”等非表白语境。
 - **📖 3D 立体翻页星夜手账（`星光统计`）**
   - 电脑端双页摊开 3D 翻页、手机端左右轻滑切页，包含 5 大章节：连麦总览、每日波形与 24h 月相热力图、心动词剪贴簿、完整通话时间表（支持筛选与二次点击取消）、字数对比与随机甜话纸签。
@@ -80,7 +80,7 @@
 1. **Node.js ≥ 18**（用于前端构建）
 2. **Python ≥ 3.10**（用于解析聊天记录与加密打包）
 3. **Git**（用于推送到你自己的 GitHub 仓库）
-4. **微信聊天记录导出工具 [Moect](https://github.com/)**（或其他兼容微信导出的工具，用于导出 `.zip` 聊天包与精确通话时长）
+4. **微信聊天记录导出工具 [Moect](https://github.com/mofan6/Moect)**（开源项目地址：`https://github.com/mofan6/Moect`，[点此下载最新版](https://github.com/mofan6/Moect/releases/latest)，用于导出 `.zip` 聊天包与精确通话时长）
 5. **（可选）FFmpeg**：若聊天记录里有微信语音消息，需要转码为 `.mp3` 加密播放
 
 克隆仓库并安装依赖：
@@ -134,7 +134,7 @@ pip install cryptography pillow zstandard
 
 ### 第 4 步：导出微信记录并生成专属加密数据仓（🔥 核心步骤）
 
-1. 打开 **Moect**，解密并导出与 TA 的微信聊天记录为 **`.zip`**（格式包含 `c0.js` / `c1.js` 等分片）。
+1. 打开 **[Moect](https://github.com/mofan6/Moect)**（下载地址：`https://github.com/mofan6/Moect/releases/latest`），解密并导出与 TA 的微信聊天记录为 **`.zip`**（格式包含 `c0.js` / `c1.js` 等分片）。
 2. 在项目根目录执行加密打包脚本：
 
 ```bash
@@ -326,4 +326,4 @@ python -u scripts/sync_love_data.py "C:\路径\最新导出.zip" --config "D:\my
 
 ---
 
-> 💡 **小贴士**：**如果觉得部署步骤麻烦或者不会弄，直接把这个仓库和本 README 全部交给 AI（如 Antigravity / Cursor / Claude Code / ChatGPT 等），让 AI 带着你一步步按它的指引完成配置和上线即可！** ✨
+> 💡 **小贴士**：如果觉得部署步骤麻烦或者不会弄，直接把这个仓库和本 README 全部交给 AI——推荐 **WorkBuddy（国内首选）**、Trae、豆包、DeepSeek、通义千问等国内 AI，或 Antigravity / Cursor / Claude Code / ChatGPT——**把一切交给 AI，按照 AI 的方法一步步完成配置和上线即可！** ✨
