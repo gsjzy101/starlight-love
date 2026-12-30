@@ -46,6 +46,8 @@
 | :---: | :---: |
 | ![星夜情书箱](docs/screenshots/09-mailbox.webp) | <img src="docs/screenshots/10-mobile-home.webp" width="260" alt="手机端适配" /> |
 
+> 🎨 **插画来源说明**：本项目内所有的手绘风背景图与人物插画（`public/images/bg-desktop.webp`、`bg-mobile.webp`、`couple-call.webp`、`sloth-tree.webp`）均由 **ChatGPT** 生成，你也可以直接用 ChatGPT 生成属于你们两个人的专属插画并覆盖替换。
+
 ---
 
 ## ✨ 核心特性
@@ -115,11 +117,11 @@ pip install cryptography pillow zstandard
 
 ### 第 3 步：替换你们的图片、音乐与个性化文案（🔥 必改）
 
-1. **替换图片素材（零代码改动，直接覆盖同名文件即可）**：
-   - **`public/images/bg-desktop.webp`** — 电脑 / 平板横屏背景图（推荐 16:9）
-   - **`public/images/bg-mobile.webp`** — 手机竖屏背景图（推荐 9:16）
-   - **`public/images/couple-call.webp`** — 首页核心双人连麦手绘插画（16:9）
-   - **`public/images/sloth-tree.webp`** — 首页故事区小插画（1:1 或 4:3）
+1. **替换图片素材（零代码改动，直接覆盖同名文件即可；原版内置手绘插画均由 ChatGPT 生成）**：
+   - **`public/images/bg-desktop.webp`** — 电脑 / 平板横屏背景图（推荐 16:9，可用 **ChatGPT** 生成）
+   - **`public/images/bg-mobile.webp`** — 手机竖屏背景图（推荐 9:16，可用 **ChatGPT** 生成）
+   - **`public/images/couple-call.webp`** — 首页核心双人连麦手绘插画（16:9，可用 **ChatGPT** 生成）
+   - **`public/images/sloth-tree.webp`** — 首页故事区小插画（1:1 或 4:3，可用 **ChatGPT** 生成）
    - > 如果换成了 `.jpg` 或 `.png`，运行第 4 步脚本时会自动更新 `public/images/bg-manifest.json`。
 2. **替换背景音乐**：
    - 将你们喜欢的歌重命名为 **`public/audio/yao-tai-yang.mp3`**（或修改配置里 `bgm.src` 指向新文件名，默认静音，点击右上角音符可开关）。
