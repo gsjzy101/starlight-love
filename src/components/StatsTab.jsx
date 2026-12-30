@@ -547,7 +547,7 @@ export default function StatsTab({ profile, stats, onTriggerStarRain }) {
           </div>
           <h3 className="diary-title">每一颗星，都是一天的声音长度</h3>
           <p className="diary-subtitle">
-            轻点星点可以查看那天的陪伴时长，最高的那一天点亮了一颗暖黄大星星 ★
+            轻点星点查看当日陪伴时长，最高那天点亮暖黄大星星 ★
           </p>
 
           <div className="diary-sky-polaroid">
